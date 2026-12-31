@@ -142,6 +142,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          step_temp="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/secure-dns-ci.XXXXXXXX")"
+          trap 'rm -rf -- "$step_temp" || echo "warning: could not remove the CI temporary directory" >&2' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export TMPDIR="$step_temp"
 
           cd "${REPO_DIR:?Missing repository checkout directory}"
           tag="${FORGEJO_REF_NAME:-${GITHUB_REF_NAME:?Missing tag ref name}}"
@@ -380,6 +385,11 @@ jobs:
           FORGEJO_TOKEN: ${{ forgejo.token }}
         run: |
           set -euo pipefail
+          step_temp="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/secure-dns-ci.XXXXXXXX")"
+          trap 'rm -rf -- "$step_temp" || echo "warning: could not remove the CI temporary directory" >&2' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export TMPDIR="$step_temp"
 
           api_url="${FORGEJO_API_URL:-${GITHUB_API_URL:?Missing Forgejo API URL}}"
           repository="${FORGEJO_REPOSITORY:-${GITHUB_REPOSITORY:?Missing repository name}}"
@@ -485,6 +495,11 @@ jobs:
           GH_KEY: ${{ secrets.GH_KEY }}
         run: |
           set -euo pipefail
+          step_temp="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/secure-dns-ci.XXXXXXXX")"
+          trap 'rm -rf -- "$step_temp" || echo "warning: could not remove the CI temporary directory" >&2' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export TMPDIR="$step_temp"
 
           cd "${REPO_DIR:?Missing repository checkout directory}"
           api_url="https://api.github.com"
@@ -602,6 +617,11 @@ jobs:
           GH_KEY: ${{ secrets.GH_KEY }}
         run: |
           set -euo pipefail
+          step_temp="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/secure-dns-ci.XXXXXXXX")"
+          trap 'rm -rf -- "$step_temp" || echo "warning: could not remove the CI temporary directory" >&2' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export TMPDIR="$step_temp"
 
           api_url="https://api.github.com"
           upload_url="https://uploads.github.com"
