@@ -320,12 +320,17 @@ jobs:
 
           validate_rpm() {
             local asset_path="$1"
+            local architecture="$2"
             local listing
             if [ ! -f "$asset_path" ]; then
               echo "Expected RPM package at ${asset_path}." >&2
               exit 1
             fi
             rpm -qip "$asset_path" >/dev/null
+            if [[ "$(rpm -qp --queryformat '%{ARCH}' "$asset_path")" != "$architecture" ]]; then
+              echo "RPM ${asset_path} does not match the expected architecture ${architecture}." >&2
+              exit 1
+            fi
             listing="$(mktemp)"
             rpm -qlp "$asset_path" > "$listing"
             require_members "$asset_path" "$listing" \
@@ -367,9 +372,8 @@ jobs:
             validate_deb "$asset_path"
           done
 
-          for asset_path in "${rpm_packages[@]}"; do
-            validate_rpm "$asset_path"
-          done
+          validate_rpm "${rpm_packages[0]}" x86_64
+          validate_rpm "${rpm_packages[1]}" aarch64
 
           : > "$assets_file"
           for asset_path in "${asset_paths[@]}"; do
